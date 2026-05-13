@@ -1,0 +1,15 @@
+ Sender
+
+The sender will create a random secret using the below command: 
+
+openssl rand -out secret 32
+
+after generating the secret will encrypit the data using the seceret with below comman : 
+
+openssl enc -e -aes-256-cbc -in alice.jpeg -out alice.jpeg.enc -pass file:secret -p
+
+when the sender receive the publicKey from the receiver will encrypt the secret with the publicKey uaing below command: 
+
+openssl pkeyutl -encrypt -pubin -inkey publicKey -in secret -out secret.enc
+
+after sucssfull encryption the sender will share the encrypted data and the ecrypted secret

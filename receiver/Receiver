@@ -1,0 +1,16 @@
+Receiver 
+
+The receiver will generate both privateKey and publicKey using below commands: 
+
+openssl genrsa -out privateKey 2048
+openssl rsa -in privateKey -pubout -out publicKey
+
+now the (receiver) will share the publicKey with (sender). 
+
+after receving the encrypted data and the encrypted secret will decrypt the secret using the privteKey using below command:
+
+openssl pkeyutl -decrypt -inkey privateKey -in secret.enc -out secret
+
+then decrypt the data using the decypted secret using beloe commands : 
+
+openssl enc -d -aes-256-cbc -in alice.jpeg.enc -out alice.jpeg -pass file:secret -p
